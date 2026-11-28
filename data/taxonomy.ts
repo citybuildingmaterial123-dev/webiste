@@ -1,4 +1,4 @@
-import type { CategoryIconName } from "@/types/catalog";
+import type { CategoryColor, CategoryIconName } from "@/types/catalog";
 import type { PhotoKey } from "./photos";
 
 /**
@@ -31,6 +31,7 @@ export interface CategoryDefinition {
   intro: string;
   keywords: string[];
   icon: CategoryIconName;
+  color: CategoryColor;
   photo?: PhotoKey;
   /** Units offered when a product row does not list its own. First = default. */
   units: string[];
@@ -48,6 +49,7 @@ export const taxonomy: CategoryDefinition[] = [
       "Hinges, handles, screws and fittings for doors, windows and furniture, modular kitchen accessories, and PVC and fluted panels for walls and ceilings. Tell us the finish and size you need and we will check stock.",
     keywords: ["hardware", "hinges", "handles", "fittings", "modular kitchen accessories", "PVC panels", "fluted panels"],
     icon: "hardware",
+    color: "blue",
     photo: "hardware",
     units: ["Pieces", "Sets", "Pairs", "Boxes"],
     subcategories: [
@@ -68,6 +70,7 @@ export const taxonomy: CategoryDefinition[] = [
       "House wiring cables, switches, MCBs and distribution boards, together with plumbing pipes, fittings and water storage tanks for homes and commercial buildings.",
     keywords: ["electrical materials", "wires and cables", "switches", "MCB", "plumbing", "water tanks"],
     icon: "electricals",
+    color: "yellow",
     photo: "electricals",
     units: ["Pieces", "Coils", "Metres", "Units"],
     subcategories: [
@@ -88,6 +91,7 @@ export const taxonomy: CategoryDefinition[] = [
       "Plywood in MR and BWP grades, OSL and BSL boards, MDF, green board, WPC boards, decorative mica and checked plywood for furniture, kitchens and interiors. Tell us the grade, thickness and number of sheets.",
     keywords: ["plywood", "MR plywood", "BWP plywood", "MDF board", "WPC board", "mica sheets", "laminates"],
     icon: "plywood",
+    color: "wood",
     photo: "plywood",
     units: ["Sheets", "Pieces"],
     subcategories: [
@@ -113,6 +117,7 @@ export const taxonomy: CategoryDefinition[] = [
       "Roofing for houses, sheds, warehouses and factories: PUF insulated panels, tile-profile and linear sheets, GC sheets and JSW colour-coated sheets. Share your roof size and we will help you work out the number of sheets.",
     keywords: ["roofing sheets", "PUF panels", "metal roofing", "colour coated sheets", "GC sheets", "tile roofing sheets"],
     icon: "roofing",
+    color: "red",
     photo: "roofing-sheets",
     units: ["Sheets", "Feet", "Sq. ft"],
     subcategories: [
@@ -133,6 +138,7 @@ export const taxonomy: CategoryDefinition[] = [
       "Stainless steel sheets and SS 304 material from Jindal, JSS and Rishi for kitchens, railings, fabrication and interior work. Share the grade, thickness and finish you need.",
     keywords: ["stainless steel", "SS 304", "SS sheets", "Jindal stainless", "stainless steel sheets"],
     icon: "steel",
+    color: "teal",
     photo: "stainless-steel",
     units: ["Sheets", "Kg", "Feet", "Pieces"],
     subcategories: [
@@ -152,6 +158,7 @@ export const taxonomy: CategoryDefinition[] = [
       "Mild steel and galvanised pipes, APL MS and GP pipes, MS and GP sheets and weldmesh for structures, gates, grills, sheds and fabrication work. Tell us the size, thickness and length.",
     keywords: ["MS pipes", "GI pipes", "GP pipes", "steel pipes", "MS sheets", "weldmesh", "APL pipes"],
     icon: "pipes",
+    color: "green",
     photo: "ms-gi-pipes",
     units: ["Lengths", "Kg", "Feet", "Sheets", "Pieces"],
     subcategories: [
@@ -173,6 +180,7 @@ export const taxonomy: CategoryDefinition[] = [
       "HPL, ACP and metal panel sheets for building elevations, shopfronts, interiors and signage, along with WBC. Ask us about colours, finishes and thickness.",
     keywords: ["cladding sheets", "ACP sheets", "HPL sheets", "metal cladding", "facade panels"],
     icon: "cladding",
+    color: "violet",
     photo: "cladding-sheets",
     units: ["Sheets", "Sq. ft"],
     subcategories: [
@@ -191,6 +199,7 @@ export const taxonomy: CategoryDefinition[] = [
       "Wooden, modular, UV-finish and steel doors for bedrooms, bathrooms, main entrances and commercial buildings. Share the door sizes and quantity, and we will suggest options that fit.",
     keywords: ["doors", "wooden doors", "flush doors", "steel doors", "UV doors", "modular doors"],
     icon: "doors",
+    color: "pink",
     photo: "doors",
     units: ["Pieces", "Sets"],
     subcategories: [

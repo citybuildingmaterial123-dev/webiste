@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import type { CustomerDetails, RequirementItem } from "@/types/requirements";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { Confetti } from "./Confetti";
 import { siteConfig } from "@/config/site";
 import { clearRequirements, loadCustomerDetails, saveCustomerDetails } from "@/lib/requirements-store";
 import { buildQuoteWhatsAppUrl } from "@/lib/whatsapp";
@@ -74,19 +75,22 @@ export function QuoteForm({ items }: { items: RequirementItem[] }) {
 
   if (sentUrl) {
     return (
-      <div className="border border-line bg-paper p-6 sm:p-8" role="status">
-        <p className="flex items-center gap-2 text-label font-medium text-muted">
-          <Check className="size-4 text-accent" aria-hidden="true" />
+      <div className="relative rounded-[26px] border-2 border-ink bg-leaf-soft p-6 shadow-[6px_6px_0_var(--color-ink)] sm:p-8" role="status">
+        <Confetti />
+        <p className="sticker">
+          <Check className="size-4" strokeWidth={3} aria-hidden="true" />
           Enquiry prepared
         </p>
-        <h2 className="mt-3 text-h2-sm">Your enquiry is ready in WhatsApp</h2>
+        <h2 className="mt-4 text-h2">
+          Your enquiry is ready in WhatsApp <span aria-hidden="true">🎉</span>
+        </h2>
         <p className="mt-3 text-body text-muted">
           Press send in WhatsApp to share it with our team. We reply with prices and availability during opening
           hours. If WhatsApp did not open, use the button below.
         </p>
         <div className="mt-6 grid gap-3">
-          <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-            <WhatsAppIcon tone="white" />
+          <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
+            <WhatsAppIcon tone="ink" />
             Open WhatsApp
           </a>
           <button type="button" onClick={() => setSentUrl(null)} className="btn btn-secondary w-full">
@@ -125,9 +129,10 @@ export function QuoteForm({ items }: { items: RequirementItem[] }) {
       onSubmit={onSubmit}
       noValidate
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 border border-line bg-paper p-6 sm:p-8"
+      className="scroll-mt-24 rounded-[26px] border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)] sm:p-8"
     >
-      <h2 id={`${id}-title`} className="text-h2-sm">
+      <p className="sticker bg-sun">Almost there</p>
+      <h2 id={`${id}-title`} className="mt-4 text-h2">
         Request a quote
       </h2>
       <p className="mt-2 text-body text-muted">
@@ -173,8 +178,8 @@ export function QuoteForm({ items }: { items: RequirementItem[] }) {
         </div>
       </div>
 
-      <button type="submit" className="btn btn-primary mt-6 w-full">
-        <WhatsAppIcon tone="white" />
+      <button type="submit" className="btn btn-whatsapp mt-6 w-full">
+        <WhatsAppIcon tone="ink" />
         Send enquiry on WhatsApp
       </button>
       <p className="mt-3 text-small text-muted">

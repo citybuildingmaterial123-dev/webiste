@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { categoryStyle } from "@/lib/colors";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductImage } from "@/components/catalog/ProductImage";
 import { CloseBand } from "@/components/layout/CloseBand";
@@ -67,9 +68,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-6">
+          <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-10" style={categoryStyle(category?.color)}>
             <div className="lg:col-span-6">
-              <div className="aspect-square overflow-hidden border border-line bg-paper">
+              <div className="aspect-square overflow-hidden rounded-[28px] border-2 border-ink bg-paper shadow-[6px_6px_0_var(--cat)]">
                 <ProductImage
                   image={product.image}
                   alt={product.name}
@@ -80,14 +81,15 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               </div>
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-8">
-              <p className="text-label font-medium text-muted">
-                {[category?.name, subcategoryName].filter(Boolean).join(" › ")}
+            <div className="lg:col-span-6">
+              <p className="flex flex-wrap gap-2">
+                {category && <span className="tag">{category.name}</span>}
+                {subcategoryName && <span className="tag bg-paper ring-2 ring-(--cat-soft)">{subcategoryName}</span>}
               </p>
-              <h1 className="mt-2 text-h2-sm sm:text-h1-sm">{product.name}</h1>
+              <h1 className="mt-4 text-h1">{product.name}</h1>
               {product.brand && (
-                <p className="mt-2 text-body text-muted">
-                  Brand: <span className="text-ink">{product.brand}</span>
+                <p className="mt-3 text-body text-muted">
+                  Brand: <span className="font-bold text-ink">{product.brand}</span>
                 </p>
               )}
               {product.description && (
@@ -102,45 +104,54 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <RequirementEditor product={toProductRef(product)} />
               </div>
 
-              <p className="mt-6 text-body text-muted">
-                Questions about sizes, grades or stock?{" "}
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] border-2 border-dashed border-ink/40 p-4">
+                <p className="text-body text-muted">Questions about sizes, grades or stock?</p>
                 <a
                   href={whatsappUrl(buildProductQuestionMessage(siteConfig.name, product))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link inline-flex items-center gap-1.5 font-medium text-ink"
+                  className="btn btn-whatsapp btn-sm"
                 >
-                  <WhatsAppIcon className="size-4 self-center" />
+                  <WhatsAppIcon tone="ink" className="size-4" />
                   Ask about this product
                 </a>
-              </p>
+              </div>
             </div>
           </div>
 
           {hasDetails && (
-            <section aria-labelledby="specs-title" className="mt-20 grid gap-8 lg:grid-cols-12 lg:gap-6">
-              <h2 id="specs-title" className="text-h2-sm sm:text-h2 lg:col-span-4">
-                Specifications
-              </h2>
+            <section
+              aria-labelledby="specs-title"
+              className="reveal mt-20 grid gap-8 lg:grid-cols-12 lg:gap-10"
+              style={categoryStyle(category?.color)}
+            >
+              <div className="lg:col-span-4">
+                <p className="sticker bg-(--cat-soft)">The details</p>
+                <h2 id="specs-title" className="mt-4 text-h2">
+                  Specifications
+                </h2>
+              </div>
               <div className="lg:col-span-8">
                 {[...product.specifications, ...product.attributes].length > 0 && (
-                  <dl>
-                    {[...product.specifications, ...product.attributes].map((row) => (
+                  <dl className="overflow-hidden rounded-[22px] border-2 border-ink bg-paper">
+                    {[...product.specifications, ...product.attributes].map((row, index) => (
                       <div
                         key={`${row.label}-${row.value}`}
-                        className="grid gap-1 border-b border-line py-3.5 first:border-t sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6"
+                        className={`grid gap-1 px-5 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6 ${
+                          index % 2 ? "bg-paper" : "bg-(--cat-soft)"
+                        }`}
                       >
-                        <dt className="text-body text-muted">{row.label}</dt>
+                        <dt className="text-body font-bold">{row.label}</dt>
                         <dd className="text-body">{row.value}</dd>
                       </div>
                     ))}
                   </dl>
                 )}
                 {product.features.length > 0 && (
-                  <ul className="mt-6 grid gap-2 text-body">
+                  <ul className="mt-5 flex flex-wrap gap-2 text-body">
                     {product.features.map((feature) => (
-                      <li key={feature} className="flex gap-3">
-                        <span className="mt-[11px] size-1.5 shrink-0 bg-accent" aria-hidden="true" />
+                      <li key={feature} className="tag text-small">
+                        <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                         {feature}
                       </li>
                     ))}
@@ -155,23 +166,20 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
           {related.length > 0 && (
             <section aria-labelledby="related-title" className="mt-24">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <h2 id="related-title" className="text-h2-sm sm:text-h2">
-                  Related products
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <h2 id="related-title" className="text-h2">
+                  You might also need
                 </h2>
                 {category && (
-                  <Link
-                    href={routes.category(category.slug)}
-                    className="link inline-flex items-center gap-1 text-body font-medium"
-                  >
+                  <Link href={routes.category(category.slug)} className="btn btn-secondary btn-sm self-start sm:self-auto">
                     See all {category.name}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 )}
               </div>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                 {related.map((item) => (
-                  <li key={item.id}>
+                  <li key={item.id} className="reveal">
                     <ProductCard product={item} category={getCategory(item.categorySlug)} />
                   </li>
                 ))}

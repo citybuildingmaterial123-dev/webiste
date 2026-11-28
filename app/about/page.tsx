@@ -8,6 +8,7 @@ import { Photo } from "@/components/ui/Photo";
 import { photos } from "@/data/photos";
 import { placeName } from "@/lib/business";
 import { getActiveCategories } from "@/lib/catalog";
+import { categoryStyle } from "@/lib/colors";
 import { routes } from "@/lib/routes";
 import { locationSuffix, pageMetadata } from "@/lib/seo";
 
@@ -16,6 +17,8 @@ export const metadata: Metadata = pageMetadata({
   description: `${siteConfig.name} supplies building materials${locationSuffix()} to homeowners, contractors, builders, architects, interior designers and fabricators.`,
   path: routes.about,
 });
+
+const CUSTOMER_COLORS = ["bg-sun-soft", "bg-sky-soft", "bg-leaf-soft", "bg-berry-soft"];
 
 const CUSTOMERS = [
   { title: "Homeowners", text: "Building or renovating a house, one room or a whole floor." },
@@ -56,7 +59,7 @@ export default function AboutPage() {
             </div>
             {photo && (
               <div className="lg:col-span-6">
-                <div className="aspect-[4/3] overflow-hidden bg-surface">
+                <div className="aspect-[4/3] rotate-[2deg] overflow-hidden rounded-[26px] border-2 border-ink shadow-[6px_6px_0_var(--color-ink)]">
                   <Photo image={photo} alt={photo.alt} sizes="(min-width: 1280px) 588px, (min-width: 1024px) 45vw, 100vw" priority className="h-full w-full object-cover" />
                 </div>
               </div>
@@ -67,9 +70,9 @@ export default function AboutPage() {
             <h2 id="customers-title" className="text-h2-sm sm:text-h2">
               Who we work with
             </h2>
-            <ul className="mt-10 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
-              {CUSTOMERS.map((customer) => (
-                <li key={customer.title} className="border-t border-ink py-5">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {CUSTOMERS.map((customer, index) => (
+                <li key={customer.title} className={`reveal rounded-[22px] border-2 border-ink p-6 ${CUSTOMER_COLORS[index % CUSTOMER_COLORS.length]}`}>
                   <h3 className="text-name-sm sm:text-name">{customer.title}</h3>
                   <p className="mt-2 text-body text-muted">{customer.text}</p>
                 </li>
@@ -86,16 +89,16 @@ export default function AboutPage() {
                 {categories.length} product ranges. Ask us for anything you cannot find in the catalogue.
               </p>
             </div>
-            <ul className="lg:col-span-7">
+            <ul className="grid gap-3 lg:col-span-7">
               {categories.map((category) => (
-                <li key={category.slug} className="border-b border-line first:border-t">
+                <li key={category.slug} style={categoryStyle(category.color)}>
                   <Link
                     href={routes.category(category.slug)}
-                    className="group flex items-center justify-between gap-6 py-4"
+                    className="group flex items-center justify-between gap-6 rounded-[18px] border-2 border-ink bg-(--cat-soft) px-5 py-4 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <span>
-                      <span className="nav-link text-body font-medium">{category.name}</span>
-                      <span className="mt-0.5 block text-body text-muted">{category.description}</span>
+                      <span className="font-display text-name font-extrabold">{category.name}</span>
+                      <span className="mt-0.5 block text-body text-(--cat-ink)">{category.description}</span>
                     </span>
                     <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]" aria-hidden="true" />
                   </Link>

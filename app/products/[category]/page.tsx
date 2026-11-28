@@ -52,8 +52,10 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
             intro={category.intro}
             meta={`${products.length} ${products.length === 1 ? "product" : "products"} in ${subWithProducts} ${subWithProducts === 1 ? "subcategory" : "subcategories"}`}
             image={category.image}
+            color={category.color}
+            icon={category.icon}
           />
-          <div className="mt-12">
+          <div className="mt-10">
             <SubcategoryNav category={category} />
           </div>
           <section aria-labelledby="listing-title" className="mt-10">

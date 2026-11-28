@@ -13,14 +13,21 @@ interface ProductImageProps {
 }
 
 /**
- * The product photo on a white backdrop, shown whole (never cropped).
- * Without a photo, a quiet tile with the category icon keeps the grid even.
+ * The product photo on white, shown whole (never cropped).
+ * Without a photo: a tile in the category's colour with its icon.
+ * Uses the --cat / --cat-soft / --cat-ink variables of the surrounding card.
  */
 export function ProductImage({ image, alt, icon, sizes, priority, zoom }: ProductImageProps) {
   if (!image) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-surface text-muted" aria-hidden="true">
-        <CategoryIcon name={icon} className="size-10 opacity-70" strokeWidth={1.25} />
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-(--cat-soft)" aria-hidden="true">
+        <span className="absolute -top-6 -right-6 size-24 rounded-full bg-(--cat) opacity-25" />
+        <span className="absolute -bottom-8 -left-4 size-20 rounded-full bg-(--cat) opacity-20" />
+        <span
+          className={`relative flex size-[46%] max-h-24 max-w-24 items-center justify-center rounded-full border-2 border-ink bg-paper text-(--cat-ink) ${zoom ? "zoom-img" : ""}`}
+        >
+          <CategoryIcon name={icon} className="size-1/2" strokeWidth={1.6} />
+        </span>
       </div>
     );
   }

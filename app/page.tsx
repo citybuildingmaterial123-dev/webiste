@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/home/Marquee";
 import { QuoteSteps } from "@/components/home/QuoteSteps";
 import { TrustSection } from "@/components/home/TrustSection";
 import { VisitSection } from "@/components/home/VisitSection";
@@ -20,6 +21,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Marquee />
       <CategoriesSection />
       <QuoteSteps />
       <TrustSection />

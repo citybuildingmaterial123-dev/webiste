@@ -24,10 +24,10 @@ export function RequirementsView() {
   if (!hydrated) return <RequirementsSkeleton />;
 
   return (
-    <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-6">
+    <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
       <section aria-labelledby="list-title" className="lg:col-span-7">
-        <div className="flex items-end justify-between gap-4 border-b border-ink pb-3">
-          <h2 id="list-title" className="text-name-sm font-medium sm:text-name">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <h2 id="list-title" className="sticker bg-sun text-body">
             {items.length === 0 ? "No products yet" : items.length === 1 ? "1 product" : `${items.length} products`}
           </h2>
           {items.length > 0 &&
@@ -55,28 +55,28 @@ export function RequirementsView() {
         </div>
 
         {items.length === 0 ? (
-          <div className="py-12">
-            <ClipboardList className="size-10 text-muted" strokeWidth={1.25} aria-hidden="true" />
-            <p className="mt-4 max-w-[46ch] text-lead-sm sm:text-lead">
+          <div className="rounded-[26px] border-2 border-dashed border-ink bg-sun-soft px-6 py-12 text-center">
+            <span className="mx-auto flex size-20 -rotate-6 items-center justify-center rounded-[22px] border-2 border-ink bg-paper shadow-[4px_4px_0_var(--color-ink)]">
+              <ClipboardList className="size-10" strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <p className="font-display mt-6 text-name font-extrabold">Your list is empty</p>
+            <p className="mx-auto mt-2 max-w-[42ch] text-body text-muted">
               Browse the catalogue and add the products you need. Your list is saved on this device.
             </p>
-            <Link href={routes.products} className="btn btn-secondary mt-6">
-              See all products
+            <Link href={routes.products} className="btn btn-primary mt-6">
+              Explore products
             </Link>
           </div>
         ) : (
           <>
-            <ul>
+            <ul className="grid gap-4">
               {items.map((item, index) => (
                 <RequirementRow key={item.id} item={item} index={index} />
               ))}
             </ul>
-            <p className="mt-6 text-body text-muted">
-              Need something else?{" "}
-              <Link href={routes.products} className="link text-ink">
-                Add more products
-              </Link>
-            </p>
+            <Link href={routes.products} className="btn btn-secondary btn-sm mt-6">
+              + Add more products
+            </Link>
           </>
         )}
       </section>
@@ -91,11 +91,11 @@ export function RequirementsView() {
 function RequirementsSkeleton() {
   return (
     <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-6" aria-busy="true" aria-label="Loading your requirements">
-      <div className="lg:col-span-7">
-        <div className="h-9 border-b border-ink" />
+      <div className="grid gap-4 lg:col-span-7">
+        <div className="h-9 w-32 rounded-full bg-surface" />
         {[0, 1].map((n) => (
-          <div key={n} className="flex gap-6 border-b border-line py-6">
-            <div className="size-16 animate-pulse bg-surface sm:size-[88px]" />
+          <div key={n} className="flex gap-6 rounded-[22px] border-2 border-line bg-paper p-5">
+            <div className="size-16 animate-pulse rounded-2xl bg-surface sm:size-[88px]" />
             <div className="flex-1 space-y-3">
               <div className="h-3 w-1/3 animate-pulse bg-surface" />
               <div className="h-4 w-2/3 animate-pulse bg-surface" />
@@ -104,7 +104,7 @@ function RequirementsSkeleton() {
           </div>
         ))}
       </div>
-      <div id="quote" className="h-[520px] animate-pulse border border-line bg-paper lg:col-span-5" />
+      <div id="quote" className="h-[520px] animate-pulse rounded-[26px] border-2 border-line bg-paper lg:col-span-5" />
     </div>
   );
 }

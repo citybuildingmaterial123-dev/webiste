@@ -64,9 +64,17 @@ The placeholder WhatsApp number is all zeros, so no enquiry can reach a stranger
 
 ### Create the sheet
 
-1. Create a Google Sheet and import [`data/sample-products.csv`](data/sample-products.csv)
-   (File → Import → Upload). This gives you the right columns and 60 example rows.
-2. Replace the rows with your products. One row = one product.
+1. Create a new Google Sheet, open **Extensions → Apps Script**, paste
+   [`scripts/google-apps-script/sheet-tools.gs`](scripts/google-apps-script/sheet-tools.gs), save,
+   choose **setupProductSheet** and click **Run** (allow the permissions Google asks for).
+2. Back in the sheet: load the 60 sample products if you like, share the sheet as
+   **Anyone with the link → Viewer**, and copy the sheet ID and gid it shows into Cloudflare and GitHub.
+3. Replace the sample rows with your products. One row = one product. Category, subcategory and
+   status have dropdowns; hover over a column heading for help.
+
+The script also adds a **Website** menu to the sheet (Publish changes, Set up or repair, Show settings).
+Without the script, you can instead import [`data/sample-products.csv`](data/sample-products.csv)
+(File → Import → Upload) to get the right columns.
 
 ### Columns
 
@@ -118,8 +126,8 @@ The site is static, so sheet edits appear after a rebuild:
   When the contents changed, it commits a new fingerprint to `data/catalog-version.txt`, and that
   push makes Cloudflare rebuild. Set the repository variables `GOOGLE_SHEET_ID` and
   `GOOGLE_SHEET_GID` (GitHub → Settings → Secrets and variables → Actions → Variables).
-- **Immediately, from the sheet:** add [`scripts/google-apps-script/publish-menu.gs`](scripts/google-apps-script/publish-menu.gs)
-  to the sheet (instructions inside). It adds **Website → Publish changes**.
+- **Immediately, from the sheet:** **Website → Publish changes** (from `sheet-tools.gs`; it needs a
+  GitHub token in the script properties, see the instructions at the top of that file).
 - **Immediately, from GitHub:** Actions → Refresh catalogue → Run workflow (tick "force" after
   replacing a photo on Drive, which does not change the sheet itself).
 
@@ -233,15 +241,18 @@ scripts/
   sync-catalog.ts        The build-time sync
   sheet-fingerprint.ts   Detects sheet edits for the hourly refresh workflow
   lib/product-images.ts  Product photo download and WebP conversion
-  google-apps-script/    "Publish changes" menu for the sheet
+  google-apps-script/    Sheet setup (columns, dropdowns, sample rows) and "Publish changes" menu
 tests/                   Unit tests (node:test)
 types/                   Shared TypeScript types
 ```
 
 ## 8. Design
 
-The look follows one strict system: a concrete-grey ground, near-black ink, one signal-orange
-accent, square photographs, Work Sans in two weights, and hover-only micro-interactions
-(cards lift 2 px, photos zoom 1.03, buttons step and press). Tokens are at the top of
-[`app/globals.css`](app/globals.css); change `--color-accent` to use the store's own colour
-(keep white text on it at a 4.5:1 contrast ratio or better).
+A bright, playful builder's catalogue: warm cream ground, construction yellow for the main
+actions, chunky Bricolage Grotesque headings with Figtree body text, outlined "pressable" cards
+and buttons with offset shadows, a scrolling product ticker, sections that rise into view and
+confetti when an enquiry is ready (all motion stops for visitors who prefer reduced motion).
+
+Every category has its own colour (tiles, tags, product cards, banners), set in
+[`data/taxonomy.ts`](data/taxonomy.ts) and defined in [`lib/colors.ts`](lib/colors.ts).
+Global tokens are at the top of [`app/globals.css`](app/globals.css).

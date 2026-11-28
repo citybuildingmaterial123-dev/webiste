@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Category } from "@/types/catalog";
+import { categoryStyle } from "@/lib/colors";
 import { routes } from "@/lib/routes";
 
-/** Subcategory links (real pages, so each has its own URL and search listing). */
+/** Subcategory pills (real pages, so each has its own URL and search listing). */
 export function SubcategoryNav({ category, activeSlug }: { category: Category; activeSlug?: string }) {
   const items = [
     { href: routes.category(category.slug), label: "All", count: category.productCount, active: !activeSlug },
@@ -15,21 +16,25 @@ export function SubcategoryNav({ category, activeSlug }: { category: Category; a
   ];
 
   return (
-    <nav aria-label={`${category.name} subcategories`}>
+    <nav aria-label={`${category.name} subcategories`} style={categoryStyle(category.color)}>
       <ul className="flex flex-wrap gap-2">
         {items.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={item.active ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-[2px] border px-4 text-body transition-colors ${
-                item.active
-                  ? "border-ink bg-ink text-inv-ink"
-                  : "border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink/5"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink px-4 font-bold transition-transform duration-200 hover:-translate-y-0.5 ${
+                item.active ? "bg-ink text-inv-ink" : "bg-paper text-ink hover:bg-(--cat-soft)"
               }`}
             >
               {item.label}
-              <span className={`text-label tabular ${item.active ? "text-inv-muted" : "text-muted"}`}>{item.count}</span>
+              <span
+                className={`rounded-full px-2 text-label tabular ${
+                  item.active ? "bg-(--cat) text-ink" : "bg-(--cat-soft) text-(--cat-ink)"
+                }`}
+              >
+                {item.count}
+              </span>
             </Link>
           </li>
         ))}

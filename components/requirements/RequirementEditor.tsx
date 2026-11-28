@@ -48,8 +48,8 @@ function EditorForm({ product, existing }: { product: ProductRef; existing?: Req
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="border border-line bg-paper p-5 sm:p-6" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="text-name-sm font-medium">
+    <form onSubmit={onSubmit} noValidate className="rounded-[24px] border-2 border-ink bg-paper p-5 shadow-[5px_5px_0_var(--color-ink)] sm:p-6" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="text-name">
         Your requirement
       </h2>
       <p className="mt-1 text-body text-muted">Set the quantity you need. We confirm prices and stock on WhatsApp.</p>
@@ -121,8 +121,8 @@ function EditorForm({ product, existing }: { product: ProductRef; existing?: Req
 
       <div role="status" className="min-h-6">
         {saved && (
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-body">
-            <Check className="size-4 text-accent" aria-hidden="true" />
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-body font-semibold">
+            <span className="flex size-6 items-center justify-center rounded-full border-2 border-ink bg-leaf-soft"><Check className="size-3.5" strokeWidth={3} aria-hidden="true" /></span>
             {saved === "added" ? "Added to your requirements." : "Requirement updated."}
             <Link href={routes.requirements} className="link inline-flex items-center gap-1 font-medium">
               View my requirements

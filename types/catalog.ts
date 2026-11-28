@@ -85,6 +85,8 @@ export interface Category {
   image?: CategoryImage;
   /** Icon name from the shared icon map (used when a product has no photo). */
   icon: CategoryIconName;
+  /** Colour theme used for the category's tiles, tags and pages. */
+  color: CategoryColor;
   /** Default units for products in this category. */
   units: string[];
   subcategories: Subcategory[];
@@ -101,6 +103,8 @@ export type CategoryIconName =
   | "cladding"
   | "doors"
   | "generic";
+
+export type CategoryColor = "blue" | "yellow" | "wood" | "red" | "teal" | "green" | "violet" | "pink" | "slate";
 
 export type CatalogSource = "google-sheets" | "cache" | "sample";
 
@@ -131,4 +135,6 @@ export interface ProductRef {
   /** Small image URL for the requirements list. */
   thumb?: string;
   units: string[];
+  /** Category colour, for tags in the requirements list. */
+  color?: CategoryColor;
 }

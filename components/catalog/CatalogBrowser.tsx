@@ -73,20 +73,20 @@ export function CatalogBrowser({ index, scopeLabel, whatsappHref, pageSize = 24,
             placeholder={`Search ${scopeLabel}`}
             autoComplete="off"
             enterKeyHint="search"
-            className="field pr-11 pl-11 [&::-webkit-search-cancel-button]:hidden"
+            className="field rounded-full border-ink pr-12 pl-12 shadow-[3px_3px_0_var(--color-ink)] [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               type="button"
               onClick={() => update("")}
               aria-label="Clear search"
-              className="absolute top-1/2 right-1 flex size-10 -translate-y-1/2 items-center justify-center text-muted hover:text-ink"
+              className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-sun-soft text-ink hover:bg-sun"
             >
-              <X className="size-4" aria-hidden="true" />
+              <X className="size-4" strokeWidth={2.5} aria-hidden="true" />
             </button>
           )}
         </div>
-        <p className="text-body text-muted tabular" aria-live="polite">
+        <p className="sticker tabular" aria-live="polite">
           {query.trim()
             ? `${matches.length} ${matches.length === 1 ? "result" : "results"} for “${query.trim()}”`
             : `${matches.length} ${matches.length === 1 ? "product" : "products"}`}
@@ -94,21 +94,24 @@ export function CatalogBrowser({ index, scopeLabel, whatsappHref, pageSize = 24,
       </div>
 
       <VisibleContext.Provider value={visible}>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">{children}</ul>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">{children}</ul>
       </VisibleContext.Provider>
 
       {matches.length === 0 && (
-        <div className="border border-line bg-paper px-6 py-12 text-center sm:px-12">
-          <p className="text-name-sm sm:text-name">No products match “{query.trim()}”.</p>
+        <div className="rounded-[28px] border-2 border-dashed border-ink bg-sun-soft px-6 py-14 text-center sm:px-12">
+          <p className="text-[44px] leading-none" aria-hidden="true">
+            🔍
+          </p>
+          <p className="font-display mt-4 text-name font-extrabold">Nothing matches “{query.trim()}” yet.</p>
           <p className="mx-auto mt-2 max-w-[48ch] text-body text-muted">
             Try another word, or ask us on WhatsApp: we stock more than is listed here.
           </p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <button type="button" onClick={() => update("")} className="btn btn-secondary">
               Clear search
             </button>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              <WhatsAppIcon />
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+              <WhatsAppIcon tone="ink" />
               Ask on WhatsApp
             </a>
           </div>

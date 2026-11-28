@@ -18,8 +18,8 @@ export function RequirementsLink({ variant }: { variant: "full" | "icon" }) {
     <span
       // A new key replays the pulse animation each time a product is added.
       key={pulse}
-      className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-label font-medium tabular ${
-        count > 0 ? "bg-ink text-inv-ink" : "bg-surface text-muted"
+      className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-ink px-1.5 text-label font-extrabold tabular ${
+        count > 0 ? "bg-tangerine text-ink" : "bg-paper text-muted"
       } ${pulse ? "badge-bump" : ""}`}
       aria-hidden="true"
     >
@@ -33,10 +33,10 @@ export function RequirementsLink({ variant }: { variant: "full" | "icon" }) {
         href={routes.requirements}
         aria-label={label}
         aria-current={current ? "page" : undefined}
-        className="relative flex size-11 items-center justify-center text-ink"
+        className="relative flex size-11 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink"
       >
-        <ClipboardList className="size-6" strokeWidth={1.5} aria-hidden="true" />
-        <span className="absolute -top-0.5 -right-0.5">{badge}</span>
+        <ClipboardList className="size-5" strokeWidth={2} aria-hidden="true" />
+        <span className="absolute -top-2 -right-2">{badge}</span>
       </Link>
     );
   }
@@ -46,8 +46,9 @@ export function RequirementsLink({ variant }: { variant: "full" | "icon" }) {
       href={routes.requirements}
       aria-label={label}
       aria-current={current ? "page" : undefined}
-      className="nav-link flex items-center gap-2 text-[15px] font-medium whitespace-nowrap text-ink"
+      className="nav-link flex items-center gap-2 border-2 border-ink bg-paper py-1.5 pr-1.5 pl-3.5 text-[15px] font-bold whitespace-nowrap text-ink aria-[current=page]:bg-sun"
     >
+      <ClipboardList className="size-[18px]" strokeWidth={2.2} aria-hidden="true" />
       <span>My requirements</span>
       {badge}
     </Link>

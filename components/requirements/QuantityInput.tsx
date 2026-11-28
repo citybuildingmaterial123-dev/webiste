@@ -32,15 +32,19 @@ export function QuantityInput({ id, value, onChange, onCommit, invalid, describe
   };
 
   return (
-    <div className="flex h-12 items-stretch">
+    <div
+      className={`flex h-[50px] items-stretch overflow-hidden rounded-full border-2 bg-paper focus-within:shadow-[0_0_0_4px_var(--color-sun)] ${
+        invalid ? "border-danger" : "border-ink"
+      }`}
+    >
       <button
         type="button"
         onClick={() => step(-1)}
         disabled={current <= 1}
         aria-label={`Decrease ${label ?? "quantity"}`}
-        className="flex w-12 shrink-0 items-center justify-center rounded-l-[2px] border border-r-0 border-line-strong bg-paper text-ink transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:text-line-strong"
+        className="flex w-12 shrink-0 items-center justify-center bg-sun-soft text-ink transition-colors hover:bg-sun disabled:cursor-not-allowed disabled:bg-paper disabled:text-muted/50"
       >
-        <Minus className="size-4" aria-hidden="true" />
+        <Minus className="size-4" strokeWidth={3} aria-hidden="true" />
       </button>
       <input
         id={id}
@@ -55,16 +59,16 @@ export function QuantityInput({ id, value, onChange, onCommit, invalid, describe
         }}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className="field min-w-0 flex-1 rounded-none text-center tabular"
+        className="min-w-0 flex-1 border-x-2 border-ink bg-paper text-center text-[17px] font-bold tabular outline-none focus:bg-sun-soft"
       />
       <button
         type="button"
         onClick={() => step(1)}
         disabled={current >= MAX_QUANTITY}
         aria-label={`Increase ${label ?? "quantity"}`}
-        className="flex w-12 shrink-0 items-center justify-center rounded-r-[2px] border border-l-0 border-line-strong bg-paper text-ink transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:text-line-strong"
+        className="flex w-12 shrink-0 items-center justify-center bg-sun-soft text-ink transition-colors hover:bg-sun disabled:cursor-not-allowed disabled:bg-paper disabled:text-muted/50"
       >
-        <Plus className="size-4" aria-hidden="true" />
+        <Plus className="size-4" strokeWidth={3} aria-hidden="true" />
       </button>
     </div>
   );

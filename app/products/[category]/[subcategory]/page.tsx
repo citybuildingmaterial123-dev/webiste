@@ -59,8 +59,10 @@ export default async function SubcategoryPage({ params }: { params: Promise<Para
             title={subcategory.name}
             intro={subcategory.description}
             meta={`${products.length} ${products.length === 1 ? "product" : "products"}`}
+            color={category.color}
+            icon={category.icon}
           />
-          <div className="mt-12">
+          <div className="mt-10">
             <SubcategoryNav category={category} activeSlug={subcategory.slug} />
           </div>
           <section aria-labelledby="listing-title" className="mt-10">
@@ -70,8 +72,8 @@ export default async function SubcategoryPage({ params }: { params: Promise<Para
             {products.length > 0 ? (
               <ProductListing products={products} scopeLabel={subcategory.name} />
             ) : (
-              <div className="border border-line bg-paper px-6 py-12 sm:px-12">
-                <p className="text-name-sm sm:text-name">{subcategory.name} is not listed online yet.</p>
+              <div className="rounded-[28px] border-2 border-dashed border-ink bg-paper px-6 py-12 sm:px-12">
+                <p className="font-display text-name font-extrabold">{subcategory.name} is not listed online yet.</p>
                 <p className="mt-2 max-w-[52ch] text-body text-muted">
                   Ask us on WhatsApp for the sizes, brands and stock available in store.
                 </p>
@@ -79,9 +81,9 @@ export default async function SubcategoryPage({ params }: { params: Promise<Para
                   href={whatsappUrl(`Hello ${siteConfig.name}, I would like to know about ${subcategory.name} (${category.name}).`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary mt-6"
+                  className="btn btn-whatsapp mt-6"
                 >
-                  <WhatsAppIcon />
+                  <WhatsAppIcon tone="ink" />
                   Ask about {subcategory.name}
                 </a>
               </div>

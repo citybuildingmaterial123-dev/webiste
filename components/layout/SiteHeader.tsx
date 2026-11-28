@@ -8,33 +8,33 @@ import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { RequirementsLink } from "./RequirementsLink";
 
-/** Fixed, opaque header with a hairline; looks the same at every scroll position. */
 export function SiteHeader() {
   const categories = getCategories().map((category) => ({
     name: category.name,
     href: routes.category(category.slug),
+    color: category.color,
   }));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ground" style={{ height: "var(--nav)" }}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-ground" style={{ height: "var(--nav)" }}>
       <a
         href="#main"
-        className="absolute top-2 left-2 z-10 h-px w-px overflow-hidden bg-paper px-3 py-2 [clip-path:inset(50%)] focus:h-auto focus:w-auto focus:[clip-path:none]"
+        className="absolute top-2 left-2 z-10 h-px w-px overflow-hidden rounded-full bg-sun px-4 py-2 font-bold [clip-path:inset(50%)] focus:h-auto focus:w-auto focus:[clip-path:none]"
       >
         Skip to content
       </a>
       <div className="wrap flex h-full items-center justify-between gap-4">
         <Logo />
-        <div className="flex items-center gap-6 xl:gap-10">
+        <div className="flex items-center gap-3 xl:gap-5">
           <HeaderNav />
           <div className="hidden xl:block">
             <RequirementsLink variant="full" />
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="xl:hidden">
               <RequirementsLink variant="icon" />
             </div>
-            <Link href={routes.quoteForm} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex">
+            <Link href={routes.quoteForm} className="btn btn-primary btn-sm hidden whitespace-nowrap sm:inline-flex">
               Request a quote
             </Link>
             <MobileMenu

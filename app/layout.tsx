@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Work_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { ActionBar } from "@/components/layout/ActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -10,9 +10,14 @@ import { localBusinessJsonLd, locationSuffix } from "@/lib/seo";
 import "./globals.css";
 
 // Self-hosted at build time by next/font: no request to Google when the page loads.
-const workSans = Work_Sans({
+const heading = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-work-sans",
+  variable: "--font-heading",
+  display: "swap",
+});
+const body = Figtree({
+  subsets: ["latin"],
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -47,12 +52,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f3f2ee",
+  themeColor: "#fffaf1",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={workSans.variable}>
+    <html lang="en-IN" className={`${heading.variable} ${body.variable}`}>
       <body>
         <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">

@@ -6,6 +6,7 @@ import { Package, Trash } from "lucide-react";
 import { useId, useState } from "react";
 import type { RequirementItem } from "@/types/requirements";
 import { announce } from "@/lib/announce";
+import { categoryStyle } from "@/lib/colors";
 import { routes } from "@/lib/routes";
 import { removeRequirement, updateRequirement } from "@/lib/requirements-store";
 import { formatQuantity } from "@/lib/units";
@@ -19,30 +20,40 @@ export function RequirementRow({ item, index }: { item: RequirementItem; index: 
   const units = item.units.includes(item.unit) ? item.units : [item.unit, ...item.units];
 
   return (
-    <li className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-line py-6 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-6">
-      <div className="size-16 overflow-hidden border border-line bg-paper sm:size-[88px]">
+    <li
+      className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-[22px] border-2 border-ink bg-paper p-4 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-5 sm:p-5"
+      style={categoryStyle(item.color)}
+    >
+      <div className="relative size-16 overflow-hidden rounded-2xl border-2 border-ink bg-(--cat-soft) sm:size-[88px]">
         {item.thumb ? (
-          <img src={item.thumb} alt="" width={88} height={88} className="h-full w-full object-contain p-1.5" loading="lazy" />
+          <img src={item.thumb} alt="" width={88} height={88} className="h-full w-full bg-paper object-contain p-1.5" loading="lazy" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-surface text-muted" aria-hidden="true">
-            <Package className="size-6 opacity-70" strokeWidth={1.25} />
+          <div className="flex h-full w-full items-center justify-center text-(--cat-ink)" aria-hidden="true">
+            <Package className="size-7" strokeWidth={1.6} />
           </div>
         )}
+        <span
+          className="font-display absolute -top-0.5 -left-0.5 flex size-6 items-center justify-center rounded-br-xl border-r-2 border-b-2 border-ink bg-sun text-label font-extrabold"
+          aria-hidden="true"
+        >
+          {index + 1}
+        </span>
       </div>
 
       <div className="min-w-0">
-        <p className="text-label text-muted">
-          {index + 1}. {item.subcategoryName ? `${item.categoryName} › ${item.subcategoryName}` : item.categoryName}
-        </p>
-        <h3 className="mt-1 text-body font-medium">
+        <span className="tag">
+          {item.subcategoryName ? `${item.categoryName} › ${item.subcategoryName}` : item.categoryName}
+        </span>
+        <h3 className="mt-1.5 font-sans text-[17px] leading-snug font-extrabold">
+          <span className="sr-only">{index + 1}. </span>
           <Link href={routes.product(item.slug)} className="link">
             {item.name}
           </Link>
         </h3>
-        {item.brand && <p className="text-small text-muted">{item.brand}</p>}
+        {item.brand && <p className="text-small font-semibold text-muted">{item.brand}</p>}
       </div>
 
-      <div className="col-span-2 grid gap-3 sm:col-span-1 sm:col-start-2 sm:grid-cols-[minmax(0,200px)_minmax(0,160px)_1fr] sm:items-end">
+      <div className="col-span-2 grid gap-3 sm:col-span-1 sm:col-start-2 sm:grid-cols-[minmax(0,190px)_minmax(0,160px)_1fr] sm:items-end">
         <div>
           <label htmlFor={`${id}-qty`} className="label">
             Quantity
@@ -63,7 +74,7 @@ export function RequirementRow({ item, index }: { item: RequirementItem; index: 
             id={`${id}-unit`}
             value={item.unit}
             onChange={(event) => updateRequirement(item.id, { unit: event.target.value })}
-            className="field"
+            className="field rounded-full"
           >
             {units.map((unit) => (
               <option key={unit} value={unit}>
@@ -72,10 +83,10 @@ export function RequirementRow({ item, index }: { item: RequirementItem; index: 
             ))}
           </select>
         </div>
-        <div className="flex h-12 items-center gap-5 sm:justify-end">
+        <div className="flex h-[50px] items-center gap-4 sm:justify-end">
           {!showNotes && (
-            <button type="button" onClick={() => setShowNotes(true)} className="link text-body">
-              Add a note
+            <button type="button" onClick={() => setShowNotes(true)} className="link text-body font-bold whitespace-nowrap">
+              + Add a note
             </button>
           )}
           <button
@@ -84,7 +95,7 @@ export function RequirementRow({ item, index }: { item: RequirementItem; index: 
               removeRequirement(item.id);
               announce(`${item.name} removed from your requirements.`);
             }}
-            className="inline-flex items-center gap-1.5 text-body text-muted transition-colors hover:text-danger"
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-body font-semibold text-muted transition-colors hover:bg-[#fde2df] hover:text-danger"
           >
             <Trash className="size-4" aria-hidden="true" />
             Remove<span className="sr-only"> {item.name}</span>

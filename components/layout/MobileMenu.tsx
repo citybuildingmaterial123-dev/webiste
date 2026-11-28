@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import type { CategoryColor } from "@/types/catalog";
 import { WhatsAppIcon } from "@/components/ui/Icons";
+import { CATEGORY_COLORS } from "@/lib/colors";
 import { routes } from "@/lib/routes";
 import { useRequirements } from "@/lib/requirements-store";
 import { NAV_ITEMS, isCurrent } from "./nav-items";
 
 interface MobileMenuProps {
-  categories: { name: string; href: string }[];
+  categories: { name: string; href: string; color: CategoryColor }[];
   addressLines: string[];
   hours: { label: string; value: string }[];
   phone: string;
@@ -47,10 +49,7 @@ export function MobileMenu({ categories, addressLines, hours, phone, phoneHref, 
         const focusable = [...panelRef.current.querySelectorAll<HTMLElement>("a, button")];
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          buttonRef.current?.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
           event.preventDefault();
           buttonRef.current?.focus();
         }
@@ -78,7 +77,7 @@ export function MobileMenu({ categories, addressLines, hours, phone, phoneHref, 
         aria-expanded={isOpen}
         aria-controls={panelId}
         aria-label={isOpen ? "Close menu" : "Open menu"}
-        className="btn btn-secondary size-11 min-h-11 p-0 lg:hidden"
+        className={`flex size-11 items-center justify-center rounded-full border-2 border-ink lg:hidden ${isOpen ? "bg-sun" : "bg-paper"}`}
       >
         {isOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
       </button>
@@ -87,67 +86,81 @@ export function MobileMenu({ categories, addressLines, hours, phone, phoneHref, 
         ref={panelRef}
         id={panelId}
         hidden={!isOpen}
-        className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-line bg-ground lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-ground lg:hidden"
         style={{ top: "var(--nav)" }}
       >
-        <nav aria-label="Menu" className="wrap pt-2 pb-10">
-          <ul>
+        <nav aria-label="Menu" className="wrap pt-4 pb-12">
+          <ul className="grid gap-2">
             {NAV_ITEMS.map((item) => (
-              <li key={item.href} className="border-b border-line">
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={close}
                   aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-                  className="flex h-14 items-center text-lead-sm aria-[current=page]:font-medium"
+                  className="font-display flex h-14 items-center justify-between rounded-2xl border-2 border-ink bg-paper px-5 text-[20px] font-extrabold aria-[current=page]:bg-sun"
                 >
                   {item.label}
+                  <ArrowRight className="size-5" aria-hidden="true" />
                 </Link>
               </li>
             ))}
-            <li className="border-b border-line">
+            <li>
               <Link
                 href={routes.requirements}
                 onClick={close}
-                className="flex h-14 items-center justify-between text-lead-sm"
+                className="font-display flex h-14 items-center justify-between rounded-2xl border-2 border-ink bg-tangerine px-5 text-[20px] font-extrabold"
               >
                 My requirements
-                <span className="text-small text-muted tabular">
+                <span className="rounded-full border-2 border-ink bg-paper px-2.5 text-small font-bold tabular">
                   {count === 1 ? "1 product" : `${count} products`}
                 </span>
               </Link>
             </li>
           </ul>
 
-          <p className="mt-8 mb-2 text-label font-medium text-muted">Product categories</p>
-          <ul className="grid grid-cols-2 gap-x-3">
+          <p className="mt-8 mb-3 text-small font-bold text-muted">Product categories</p>
+          <ul className="grid grid-cols-2 gap-2">
             {categories.map((category) => (
               <li key={category.href}>
-                <Link href={category.href} onClick={close} className="flex min-h-11 items-center py-1 leading-snug">
+                <Link
+                  href={category.href}
+                  onClick={close}
+                  className="flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-2 font-bold leading-snug"
+                  style={{ background: CATEGORY_COLORS[category.color].soft, color: CATEGORY_COLORS[category.color].ink }}
+                >
+                  <span
+                    className="size-3 shrink-0 rounded-full border-2 border-ink"
+                    style={{ background: CATEGORY_COLORS[category.color].bold }}
+                    aria-hidden="true"
+                  />
                   {category.name}
                 </Link>
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 grid gap-3 border-t border-line pt-6">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full">
-              <WhatsAppIcon />
+          <div className="mt-8 grid gap-3">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
+              <WhatsAppIcon tone="ink" />
               Chat with us on WhatsApp
             </a>
             <a href={phoneHref} className="btn btn-secondary w-full">
+              <Phone className="size-4" aria-hidden="true" />
               Call {phone}
             </a>
           </div>
 
-          <div className="mt-8 grid gap-1 text-body text-muted">
+          <div className="mt-8 grid gap-1 rounded-2xl bg-sun-soft p-5 text-body">
             {addressLines.map((line) => (
-              <p key={line}>{line}</p>
+              <p key={line} className="font-bold">
+                {line}
+              </p>
             ))}
             <dl className="mt-3 grid gap-1">
               {hours.map((row) => (
                 <div key={row.label} className="flex justify-between gap-4">
-                  <dt>{row.label}</dt>
-                  <dd className="tabular text-ink">{row.value}</dd>
+                  <dt className="text-muted">{row.label}</dt>
+                  <dd className="tabular font-bold">{row.value}</dd>
                 </div>
               ))}
             </dl>

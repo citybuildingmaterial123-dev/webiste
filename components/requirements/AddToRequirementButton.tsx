@@ -17,11 +17,8 @@ export function AddToRequirementButton({ product }: { product: ProductRef }) {
 
   if (hydrated && inList) {
     return (
-      <Link
-        href={routes.requirements}
-        className="btn btn-secondary btn-sm relative z-[2] w-full border-line-strong text-small"
-      >
-        <Check className="size-4 shrink-0 text-accent" aria-hidden="true" />
+      <Link href={routes.requirements} className="btn btn-sm relative z-[2] w-full bg-leaf-soft">
+        <Check className="size-4 shrink-0" strokeWidth={3} aria-hidden="true" />
         <span>
           Added<span className="sr-only">: {product.name}.</span> · View list
         </span>
@@ -36,9 +33,9 @@ export function AddToRequirementButton({ product }: { product: ProductRef }) {
         saveRequirement(product, { quantity: 1, unit: product.units[0] ?? "Pieces" });
         announce(`${product.name} added to your requirements.`);
       }}
-      className="btn btn-secondary btn-sm relative z-[2] w-full text-small"
+      className="btn btn-primary btn-sm relative z-[2] w-full"
     >
-      <Plus className="size-4 shrink-0" aria-hidden="true" />
+      <Plus className="size-4 shrink-0" strokeWidth={3} aria-hidden="true" />
       <span>
         Add to requirement<span className="sr-only">: {product.name}</span>
       </span>

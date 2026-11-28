@@ -52,12 +52,12 @@ export const siteConfig = {
   // --------------------------------------------------------------------------
   contact: {
     /**
-     * PLACEHOLDER: WhatsApp number for enquiries, digits only, with country code.
-     * Prefer setting NEXT_PUBLIC_WHATSAPP_NUMBER. The zeros below cannot reach anyone.
+     * WhatsApp number for enquiries: digits only, with country code (91 for India).
+     * NEXT_PUBLIC_WHATSAPP_NUMBER, if set in the hosting dashboard, overrides it.
      */
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "910000000000",
-    /** PLACEHOLDER: phone number exactly as it should be displayed. */
-    phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+91 00000 00000",
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918098535215",
+    /** Phone number exactly as it should be displayed (also used for "Call" links). */
+    phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+91 80985 35215",
     /** Optional public email address. Leave empty to hide it. */
     email: "",
   },

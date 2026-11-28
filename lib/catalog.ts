@@ -96,6 +96,7 @@ export function toProductRef(product: Product): ProductRef {
     brand: product.brand,
     thumb,
     units: product.units,
+    color: category?.color,
   };
 }
 
