@@ -63,6 +63,7 @@ export function localBusinessJsonLd() {
     description: siteConfig.description,
     url: absoluteUrl("/"),
     image: absoluteUrl(siteConfig.seo.ogImage),
+    ...(siteConfig.seo.logoImage ? { logo: absoluteUrl(siteConfig.seo.logoImage) } : {}),
     telephone: contact.phone,
     ...(contact.email ? { email: contact.email } : {}),
     address: {

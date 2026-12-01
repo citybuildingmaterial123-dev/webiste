@@ -39,10 +39,10 @@ export const siteConfig = {
   /** The one brand line on the site (shown in the footer). */
   brandLine: "Everything you need to build better.",
   /**
-   * PLACEHOLDER (optional): path to your logo in /public, e.g. "/logo.svg".
-   * Leave null to use the built-in mark with the store name.
+   * Logo mark in /public, shown beside the store name in the header and footer.
+   * Leave null to use the built-in mark instead.
    */
-  logo: null as string | null,
+  logo: "/logo-mark.png" as string | null,
 
   /** Full public URL, no trailing slash. Set NEXT_PUBLIC_SITE_URL in production. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
@@ -97,6 +97,8 @@ export const siteConfig = {
     locale: "en_IN",
     /** Default share image (1200 x 630) in /public. */
     ogImage: "/og-image.jpg",
+    /** Full logo (mark and name) in /public, given to search engines. Empty to leave out. */
+    logoImage: "/logo.png",
   },
 
   /** Social profiles (full URLs). Empty ones are hidden. */

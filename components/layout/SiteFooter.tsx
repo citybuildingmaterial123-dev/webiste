@@ -6,7 +6,7 @@ import { getCategories } from "@/lib/catalog";
 import { CATEGORY_COLORS } from "@/lib/colors";
 import { routes } from "@/lib/routes";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { LogoMark } from "./Logo";
+import { BrandMark } from "./Logo";
 import { NAV_ITEMS } from "./nav-items";
 
 export function SiteFooter() {
@@ -19,7 +19,7 @@ export function SiteFooter() {
       <div className="wrap grid gap-12 pt-16 pb-12 sm:grid-cols-2 sm:pt-20 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <Link href="/" className="inline-flex items-center gap-2.5 text-inv-ink">
-            <LogoMark className="size-10" />
+            <BrandMark tone="inv" />
             <span className="font-display text-[22px] leading-none font-extrabold tracking-[-0.02em]">{siteConfig.name}</span>
           </Link>
           <p className="font-display mt-6 max-w-[22ch] text-[26px] leading-tight font-extrabold text-sun">

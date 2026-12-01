@@ -14,6 +14,18 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
   );
 }
 
+/** The store's logo (siteConfig.logo), or the built-in mark when none is set. */
+export function BrandMark({ tone = "ink" }: { tone?: "ink" | "inv" }) {
+  if (!siteConfig.logo) return <LogoMark className={`${tone === "inv" ? "size-10" : "size-9"} shrink-0`} />;
+  if (tone === "ink") return <img src={siteConfig.logo} alt="" className="h-10 w-auto shrink-0 sm:h-11" />;
+  // The logo is drawn for a light background: on dark surfaces it sits on a white tile.
+  return (
+    <span className="shrink-0 rounded-xl bg-white px-2 py-1.5">
+      <img src={siteConfig.logo} alt="" className="h-8 w-auto" />
+    </span>
+  );
+}
+
 export function Logo({ tone = "ink" }: { tone?: "ink" | "inv" }) {
   return (
     <Link
@@ -21,11 +33,7 @@ export function Logo({ tone = "ink" }: { tone?: "ink" | "inv" }) {
       className={`flex min-w-0 items-center gap-2.5 ${tone === "inv" ? "text-inv-ink" : "text-ink"}`}
       aria-label={`${siteConfig.name}, home`}
     >
-      {siteConfig.logo ? (
-        <img src={siteConfig.logo} alt="" className="h-9 w-auto" />
-      ) : (
-        <LogoMark className="size-9 shrink-0" />
-      )}
+      <BrandMark tone={tone} />
       <span className="font-display line-clamp-2 max-w-[13ch] text-[17px] leading-[1.05] font-extrabold tracking-[-0.02em] sm:max-w-none sm:text-[21px] sm:leading-none">
         {siteConfig.name}
       </span>
